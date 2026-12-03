@@ -5,12 +5,33 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,ts,tsx}": [
+      "eslint",
+      "prettier --check"
+    ],
+    "*.{json,css,md,yml,yaml,html}": [
+      "prettier --check"
+    ]
   },
   "dependencies": {
     "next": "16.2.12",
     "react": "^19.0.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.2.12",
+    "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "3.10.1"
   }
 }
